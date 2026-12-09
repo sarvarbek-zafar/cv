@@ -56,12 +56,15 @@ nav{
 .nav-links a:hover{color:var(--lapis-900);background:rgba(28,47,150,.08)}
 .nav-links a.active{background:var(--lapis);color:#fff}
 .lang{display:flex;border:1px solid var(--ochre);border-radius:3px;overflow:hidden}
+.fs-btn{display:flex;align-items:center;justify-content:center;width:32px;height:30px;border:1px solid var(--ochre);border-radius:3px;background:transparent;color:var(--lapis-900);cursor:pointer}
+.fs-btn:hover{background:rgba(28,47,150,.08)}
+.fs-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .lang button{font-family:var(--mono);font-size:.72rem;font-weight:500;border:0;background:transparent;color:var(--lapis-900);font-weight:600;padding:6px 11px;cursor:pointer}
 .lang button+button{border-left:1px solid rgba(201,154,62,.5)}
 .lang button.active{background:var(--ochre);color:var(--lapis-900)}
 
 /* ═══ SAHIFA ═══ */
-.page{display:none;max-width:1000px;margin:0 auto;padding:52px 24px 90px}
+.page{display:none;max-width:none;width:100%;margin:0 auto;padding:52px clamp(24px,4vw,72px) 90px}
 .page.visible{display:block;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .panel{background:var(--ivory);border-radius:4px;box-shadow:var(--frame)}
@@ -79,7 +82,7 @@ nav{
 .eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lapis);font-weight:500}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,6vw,4rem);line-height:1;color:var(--lapis);margin:8px 0 6px}
 .role{font-family:var(--display);font-weight:600;font-style:italic;font-size:1.35rem;color:var(--lapis-900);margin-bottom:12px}
-.lead{max-width:580px;color:var(--ink)}
+.lead{max-width:900px;color:var(--ink)}
 
 /* ═══ ALOQA TUGMALARI ═══ */
 .contact-row{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap}
@@ -149,7 +152,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,6vw,4rem);l
 .orn{display:flex;align-items:center;gap:10px;margin:12px 0 14px}
 .orn::before,.orn::after{content:"";height:2px;width:60px;background:var(--ochre)}
 .orn i{width:14px;height:14px;background:var(--turq)}
-.page-head p{color:var(--ink);font-weight:500;max-width:640px}
+.page-head p{color:var(--ink);font-weight:500;max-width:900px}
 .edu-head{margin-top:48px}
 .pubs .authors{font-size:.86rem;color:var(--ink);margin-top:4px}
 .pubs .authors b{color:var(--lapis)}
@@ -210,7 +213,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,6vw,4rem);l
 
 /* ═══ FUTER ═══ */
 footer{border-top:4px double var(--ochre);background:rgba(232,244,252,.95)}
-footer .in{max-width:1000px;margin:0 auto;padding:26px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--lapis-900);font-weight:500;font-size:.85rem}
+footer .in{max-width:none;margin:0 auto;padding:26px clamp(24px,4vw,72px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--lapis-900);font-weight:500;font-size:.85rem}
 footer .links{display:flex;gap:18px;font-family:var(--mono);font-size:.78rem;flex-wrap:wrap}
 footer .links a{color:var(--lapis);font-weight:600}
 
@@ -253,6 +256,7 @@ footer .links a{color:var(--lapis);font-weight:600}
       <button data-setlang="uz">UZ</button>
       <button data-setlang="ru">RU</button>
     </div>
+    <button class="fs-btn" id="fsBtn" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
 </nav>
 
@@ -968,6 +972,23 @@ function revealCheck(){
 
 setLanguage(lang);
 renderRoute();
+
+/* To'liq ekran tugmasi */
+(function(){
+  const btn=document.getElementById("fsBtn"), el=document.documentElement;
+  const req=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!req){btn.style.display="none";return;}
+  const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  const icoOn='<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const icoOff='<svg viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  const sync=()=>{btn.innerHTML=isFs()?icoOff:icoOn;};
+  btn.addEventListener("click",()=>{
+    if(isFs()) (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    else req.call(el);
+  });
+  document.addEventListener("fullscreenchange",sync);
+  document.addEventListener("webkitfullscreenchange",sync);
+})();
 </script>
 </body>
 </html>
