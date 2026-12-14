@@ -6,7 +6,7 @@
 <title>Sarvarbek Polvonov — CV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* ═══ RANGLAR — Samarqand koshinlari (lojuvard, feruza, yashil, oltin, oq chok) ═══ */
 :root{
@@ -223,6 +223,72 @@ footer .links a{color:var(--lapis);font-weight:600}
 .cert .meta,.xp-date,.cbtn .lbl{color:var(--ink);font-weight:500}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
 .reveal.in{opacity:1;transform:none}
+
+
+/* ═══ MAVZU — shablon palitrasi: qizil → binafsha → ko'k gradiyent, oq kartalar ═══ */
+:root{
+  --red:#C8102E; --violet:#6B3A8E; --blue:#1565C0;
+  --grad:linear-gradient(90deg,#C8102E 0%,#6B3A8E 50%,#1565C0 100%);
+  --lapis-900:#111827; --lapis:#1565C0; --lapis-600:#1565C0;
+  --turq:#6B3A8E; --turq-deep:#6B3A8E; --malachite:#1565C0; --ochre:#C8102E;
+  --ivory:#FFFFFF; --ivory-2:#F3F4F8; --grout:#FFFFFF;
+  --ink:#111827; --ink-soft:#374151; --muted:#6B7280; --line:#E5E7EB;
+  --display:"Inter", system-ui, sans-serif;
+  --card-shadow:0 10px 30px rgba(17,24,39,.12),0 1px 3px rgba(17,24,39,.08);
+  --bars:linear-gradient(90deg,#C8102E,#6B3A8E 50%,#1565C0) top/100% 4px no-repeat,linear-gradient(90deg,#C8102E,#6B3A8E 50%,#1565C0) bottom/100% 4px no-repeat,#fff;
+}
+.panel,.route,.proj,.cert,.page-head{background:var(--bars);border-radius:10px;box-shadow:var(--card-shadow);border:0}
+.route::before{content:none}
+.page-head{border-left:0;padding:26px 30px}
+nav{background:rgba(255,255,255,.96);border-bottom:3px solid;border-image:var(--grad) 1;box-shadow:0 2px 14px rgba(17,24,39,.08)}
+footer{background:rgba(255,255,255,.96);border-top:3px solid;border-image:var(--grad) 1}
+footer .in{color:var(--ink-soft)}
+.brand{font-weight:800;font-size:1.3rem;letter-spacing:-.01em;color:var(--ink)}
+.brand i,.orn i{background:var(--grad)}
+.nav-links a{font-family:var(--sans);font-size:.85rem;font-weight:600;border-radius:999px;padding:7px 14px;color:var(--ink)}
+.nav-links a.active{background:var(--grad);color:#fff}
+.lang,.fs-btn{border-color:var(--line);border-radius:999px}
+.lang button+button{border-left-color:var(--line)}
+.lang button{font-family:var(--sans);color:var(--ink)}
+.lang button.active{background:var(--grad);color:#fff}
+.fs-btn{width:34px;height:31px;color:var(--ink)}
+
+.photo-wrap::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:linear-gradient(135deg,#C8102E,#6B3A8E 50%,#1565C0)}
+.photo{box-shadow:0 14px 30px rgba(17,24,39,.25)}
+.eyebrow{font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--ink)}
+h1{font-family:var(--display);font-weight:800;letter-spacing:-.025em;color:var(--ink);font-size:clamp(2.3rem,5vw,3.4rem);line-height:1.1;margin:10px 0 14px;padding-bottom:14px;background:linear-gradient(90deg,#C8102E,#6B3A8E 50%,#1565C0) bottom/100% 2px no-repeat}
+.role{font-family:var(--sans);font-style:normal;font-weight:600;font-size:1.12rem;color:var(--ink-soft)}
+
+.tag{font-family:var(--sans);font-size:.8rem;font-weight:700;color:#fff;background:var(--grad);border:0;padding:8px 15px 8px 17px;box-shadow:0 4px 12px -4px rgba(107,58,142,.55)}
+.tag:hover,.skill.open .tag{background:var(--grad);color:#fff;filter:brightness(.88)}
+@media(hover:hover) and (pointer:fine){.skill:hover .tag{background:var(--grad);color:#fff;filter:brightness(.88)}}
+.dd{background:linear-gradient(90deg,#C8102E,#6B3A8E 50%,#1565C0) top/100% 3px no-repeat,#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 34px rgba(17,24,39,.22);padding:10px 6px 8px}
+.dd li::before{background:var(--red)}
+.dd li:nth-child(3n+2)::before{background:var(--violet)}
+.dd li:nth-child(3n)::before{background:var(--blue)}
+
+.route .idx{font-family:var(--sans);font-weight:800;font-size:1.3rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.route h3,.page-head h2,.xp h3,.proj h3,.cert h3{font-family:var(--display);font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+.route h3{font-size:1.35rem}
+.page-head h2{font-size:clamp(2rem,4.4vw,2.7rem)}
+.xp h3{font-size:1.2rem}
+.proj h3{font-size:1.2rem}
+.cert h3{font-size:1.1rem}
+.orn::before{background:var(--red)}
+.orn::after{background:var(--blue)}
+.xp{border-bottom:1px solid var(--line)}
+.xp-dot{background:var(--grad)!important;clip-path:none;border-radius:50%;width:14px;height:14px;margin-top:8px}
+.xp .org{color:var(--blue)}
+.xp li::marker{color:var(--red)}
+.proj{border-top:0}
+.proj .kind{font-family:var(--sans);font-weight:700;color:var(--violet)}
+.stack span{background:#F1F2F8;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.issuer{box-shadow:none;border:1px solid var(--line)!important}
+.cert-actions summary{border-radius:999px;border-color:var(--blue);color:var(--blue);font-weight:600}
+.cert-actions summary:hover{background:var(--grad);color:#fff;border-color:transparent}
+.cert details img,.xp iframe,.cert iframe{border-color:var(--line)}
+.pubs .authors b{color:var(--blue)}
+.cbtn .lbl{color:var(--muted)}
 
 @media(max-width:760px){
   nav{padding:10px 16px;position:relative}
