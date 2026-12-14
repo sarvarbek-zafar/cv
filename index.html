@@ -181,6 +181,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,6vw,4rem);l
 .stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .stack span{font-family:var(--mono);font-size:.66rem;font-weight:500;background:#DDE3F6;color:var(--lapis-900);border-radius:2px;padding:3px 8px}
 .plink{margin-top:14px;font-family:var(--mono);font-size:.76rem}
+.beta{display:inline-block;align-self:flex-start;margin:6px 0 2px;font-family:var(--sans);font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#C8102E,#6B3A8E 50%,#1565C0);border-radius:999px;padding:2px 9px;vertical-align:middle}
 
 /* ═══ SERTIFIKATLAR ═══ */
 .cert{background:var(--ivory);border-radius:3px;box-shadow:var(--frame-sm);padding:18px 22px;margin:6px 6px 26px}
@@ -513,6 +514,13 @@ h1{font-family:var(--display);font-weight:800;letter-spacing:-.025em;color:var(-
   </div>
 
   <div class="proj-grid">
+    <div class="proj reveal">
+      <span class="kind" data-i18n="p6_k"></span> <span class="beta" data-i18n="p6_beta"></span>
+      <h3 data-i18n="p6_t"></h3>
+      <p data-i18n="p6_d"></p>
+      <div class="stack"><span>Web</span><span>Vercel</span><span data-i18n="pedagogy"></span></div>
+      <div class="plink"><a href="https://kitobxonlik-platform.vercel.app" target="_blank" rel="noopener" data-i18n="l_site"></a></div>
+    </div>
     <div class="proj reveal" style="border-top-color:var(--lapis)">
       <span class="kind" data-i18n="p1_k"></span>
       <h3 data-i18n="p1_t"></h3>
@@ -810,6 +818,11 @@ const T = {
     "K₂(P₂) Hilbert fazosida optimal interpolyatsion formulalar tadqiq qilingan: xatolik funksionali normasi topilgan, koeffitsiyentlar uchun chiziqli tenglamalar sistemasi olingan va d⁴/dx⁴ + 2ω²d²/dx² + ω⁴ operatorining diskret analogi yordamida optimal koeffitsiyentlarning oshkor formulalari topilgan.",
     "Исследованы оптимальные интерполяционные формулы в гильбертовом пространстве K₂(P₂): найдена норма функционала погрешности, получена система линейных уравнений для коэффициентов и с помощью дискретного аналога оператора d⁴/dx⁴ + 2ω²d²/dx² + ω⁴ найдены явные формулы оптимальных коэффициентов."],
   p_lead:["Research papers, applied AI systems and teaching resources.","Ilmiy ishlar, amaliy AI tizimlari va taʼlim resurslari.","Научные работы, прикладные AI-системы и учебные ресурсы."],
+  p6_k:["Web platform","Veb-platforma","Веб-платформа"],
+  p6_beta:["Beta · testing","Test rejimida","Тестовый режим"],
+  p6_t:["Kitobxonlik — reading platform","Kitobxonlik platformasi","Платформа «Kitobxonlik»"],
+  p6_d:["A platform that helps school students prepare for the national “Yosh kitobxon” (Young Reader) contest and gets young people interested in reading books. Currently running in test mode.","Oʻquvchilarni “Yosh kitobxon” tanloviga tayyorlanishiga yordam beruvchi va yoshlarni kitob oʻqishga qiziqtiruvchi platforma. Hozirda test rejimida ishlamoqda.","Платформа, помогающая школьникам готовиться к конкурсу «Yosh kitobxon» («Юный читатель») и пробуждающая у молодёжи интерес к чтению книг. Сейчас работает в тестовом режиме."],
+  l_site:["Open platform →","Platformani ochish →","Открыть платформу →"],
   p1_k:["Research paper","Ilmiy maqola","Научная статья"],
   p1_t:["Optimal quadrature formulas","Optimal kvadratur formulalar","Оптимальные квадратурные формулы"],
   p1_d:["An optimal quadrature formula with derivatives in the Sobolev space W₂^(3,2): Sobolev's method, closed-form coefficients and an error estimate, verified numerically in Maple/Python.","W₂^(3,2) Sobolev fazosida hosilali optimal kvadratur formula: Sobolev usuli, koeffitsiyentlarning yopiq koʻrinishi va xatolik bahosi. Natijalar Maple/Python'da sonli tasdiqlangan.","Оптимальная квадратурная формула с производными в пространстве Соболева W₂^(3,2): метод Соболева, коэффициенты в явном виде и оценка погрешности. Результаты подтверждены численно в Maple/Python."],
